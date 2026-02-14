@@ -104,7 +104,7 @@ const PaymentPage = ({ params }) => {
             <Script src="https://checkout.razorpay.com/v1/checkout.js"></Script>
 
 
-            <div className="md:min-h-[90vh] text-white relative">
+            {/* <div className="md:min-h-[90vh] text-white relative">
                 <img src={currentuser.coverpic} alt="" className="w-full" />
                 <div className="absolute top-[10%] left-[35%] md:top-[43%] md:left-[44%]">
                     <img
@@ -120,6 +120,41 @@ const PaymentPage = ({ params }) => {
                     <div className="flex flex-col gap-4 m-4">
                         <button className="bg-gray-500 text-white px-5 py-2 rounded-xl font-semibold">Join for fee</button>
                         <button className="bg-gray-500 text-white px-5 py-2 rounded-xl font-semibold">See Membership Options</button>
+                    </div>
+                </div>
+            </div> */}
+            <div className="md:min-h-screen text-white bg-[#121212]">
+                {/* Cover Image */}
+                <div className="relative w-full ">
+                    <img
+                        src={currentuser.coverpic}
+                        alt="cover"
+                        className="w-full h-30 md:h-full object-cover"
+                    />
+                    {/* Profile Picture */}
+                    <div className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                        <img
+                            src={currentuser.profilepic}
+                            alt="profile"
+                            className="w-30 md:w-35 rounded-full border-2 border-gray-500"
+                        />
+                    </div>
+                </div>
+
+                {/* User Info Section */}
+                <div className="flex flex-col items-center bg-[#121212] text-slate-400 font-semibold py-10 text-sm md:text-base">
+                    <h1 className="text-xl md:text-2xl font-semibold text-white mt-10 mb-3">@{username}</h1>
+                    <p>let's help {username} continue their work</p>
+                    <p>
+                        82 Post • {payments.length} Payment • {payments.reduce((total, p) => total + p.amount, 0)} RS / Raised
+                    </p>
+                    <div className="flex flex-col gap-4 m-4">
+                        <button className="bg-gray-500 text-white px-5 py-2 rounded-xl font-semibold">
+                            Join for fee
+                        </button>
+                        <button className="bg-gray-500 text-white px-5 py-2 rounded-xl font-semibold">
+                            See Membership Options
+                        </button>
                     </div>
                 </div>
             </div>
