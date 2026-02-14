@@ -48,17 +48,17 @@ export default function Home() {
         <div className="py-5 flex flex-col gap-4 text-white">
           <h1 className="text-center font-bold text-xl md:text-3xl">Your Fans can support you</h1>
           <div className="flex justify-around items-center  w-screen py-5 px-2">
-            <div className="flex flex-col justify-center items-center  gap-2">
+            <div className="flex flex-col justify-center items-center  gap-2 w-50">
               <Image src="/man.gif" alt="Tea" width={80} height={80} className="mt-5 md:w-30 rounded-full" />
               <h1 className="md:text-lg font-bold text-center">Fund to Yourself</h1>
               <h2 className="font-semibold text-center text-sm md:text-base">Direct support from your audience.</h2>
             </div>
-            <div className="flex flex-col justify-center items-center  gap-2">
+            <div className="flex flex-col justify-center items-center  gap-2 w-50">
               <Image src="/dollar.gif" alt="Tea" width={80} height={80} className="mt-5 md:w-30 rounded-full" />
-              <h1 className="md:text-lg font-bold text-center">Stay Independent</h1>
-              <h2 className="font-semibold text-center text-sm md:text-base"> Build without limits, powered by your fans.</h2>
+              <h1 className="md:text-lg font-bold text-center">Independent</h1>
+              <h2 className="font-semibold text-center text-sm md:text-base"> powered by your fans.</h2>
             </div>
-            <div className="flex flex-col justify-center items-center  gap-2">
+            <div className="flex flex-col justify-center items-center  gap-2 w-50">
               <Image src="/group.gif" alt="Tea" width={80} height={80} className="mt-5 md:w-30 rounded-full" />
               <h1 className="md:text-lg font-bold text-center">Grow Together</h1>
               <h2 className="font-semibold text-center text-sm md:text-base">A community that believes in you.</h2>
