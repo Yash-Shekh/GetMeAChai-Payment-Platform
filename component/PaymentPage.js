@@ -110,11 +110,11 @@ const PaymentPage = ({ params }) => {
                     <img
                         src={currentuser.profilepic}
                         alt=""
-                        className="w-35 md:w-40 rounded-full border-2 border-gray-500"
+                        className="w-30 md:w-40 rounded-full border-2 border-gray-500"
                     />
                 </div>
-                <div className="flex flex-col items-center bg-[#121212] text-slate-400 font-semibold py-10">
-                    <h1 className="text-2xl font-semibold text-white mt-10">@{username}</h1>
+                <div className="flex flex-col items-center bg-[#121212] text-slate-400 font-semibold py-10 text-sm md:text-base">
+                    <h1 className="text-xl md:text-2xl font-semibold text-white mt-10 mb-3">@{username}</h1>
                     <p>let's help {username} continue their work</p>
                     <p> 82 Post • {payments.length} Payment • {payments.reduce((total, p) => total + p.amount, 0)}.RS / Raised</p>
                     <div className="flex flex-col gap-4 m-4">
@@ -204,29 +204,32 @@ const PaymentPage = ({ params }) => {
 
                     <ul className="space-y-4">
                         {payments.length === 0 ? <li className="text-red-500 text-center text-2xl">No payments yet</li> : ""}
-                        {payments.map((p, i) => (
-                            <li
-                                key={p._id || i}
-                                className="flex items-center gap-4 bg-slate-800 p-4 rounded-lg"
-                            >
-                                <span className="bg-yellow-500 text-black font-bold px-3 py-1 rounded-full">
-                                    #{i + 1}
-                                </span>
+                        {payments
+                            .sort((a, b) => b.amount - a.amount) // sort descending by amount
+                            .slice(0, 10) // take top 10
+                            .map((p, i) => (
+                                <li
+                                    key={p._id || i}
+                                    className="flex items-center gap-4 bg-slate-800 p-4 rounded-lg"
+                                >
+                                    <span className="bg-yellow-500 text-black font-bold px-3 py-1 rounded-full">
+                                        #{i + 1}
+                                    </span>
 
-                                <div>
-                                    <p className="text-white font-semibold">
-                                        {p.name || "Anonymous"}
-                                    </p>
-                                    <p className="text-slate-400 text-sm">
-                                        {p.message || "No message"}
-                                    </p>
-                                </div>
+                                    <div>
+                                        <p className="text-white font-semibold">
+                                            {p.name || "Anonymous"}
+                                        </p>
+                                        <p className="text-slate-400 text-sm">
+                                            {p.message || "No message"}
+                                        </p>
+                                    </div>
 
-                                <div className="ml-auto text-white font-bold">
-                                    {p.amount} . RS
-                                </div>
-                            </li>
-                        ))}
+                                    <div className="ml-auto text-white font-bold">
+                                        {p.amount} . RS
+                                    </div>
+                                </li>
+                            ))}
                     </ul>
                 </section >
             </div>

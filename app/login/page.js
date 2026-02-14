@@ -15,7 +15,7 @@ const page = () => {
             <h1 className='text-4xl text-white font-bold '>Login to get start</h1>
 
 
-            <div className="flex flex-col items-center space-y-4 p-6 bg-gray-100 rounded-lg shadow-md w-full max-w-sm ">
+            <div className="flex flex-col items-center space-y-4 p-6 bg-gray-100 rounded-lg shadow-md w-75 md:w-full max-w-sm ">
 
                 <button
                     className="w-full flex items-center justify-center space-x-2 

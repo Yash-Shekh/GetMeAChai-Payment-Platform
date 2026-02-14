@@ -10,7 +10,7 @@ export const initiate = async ({ amount, to_username, paymentform }) => {
   await connectDB()
 
   //fetch the secret of the user who is getting the payment
-  const user = await user.findOne({ username: p.to_user });
+  const user = await User.findOne({ username: to_username }).lean();
   const secret = user.razorpaysecret
 
   const instance = new Razorpay({
@@ -57,10 +57,9 @@ export const fetchPayments = async (username) => {
 
   // Find all payment sorted by decreasing order of payment
   const payments = await Payment
-    .find({ to_user: username, done: true })
+    .find({ to_user: username, done: true }).lean()
     .sort({ amount: -1 })
-    .limit(10)
-    .lean();
+    .limit(10);
 
   // console.log("DB PAYMENTS:", payments); // must log ARRAY
   return payments;

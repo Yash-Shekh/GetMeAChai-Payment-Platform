@@ -21,15 +21,25 @@ const NavBar = () => {
   }
 
   return (
-    <nav className="bg-gray-950 text-white flex justify-between items-center px-5 py-4 md:py-2 flex-col gap-y-3 md:flex-row">
-      <Link href="/"><h1 className="text-2xl font-bold">Get Me A Chai</h1></Link>
+    <nav className="bg-gray-950 text-white flex justify-between items-center px-5  md:py-2 flex-col gap-y-3 md:flex-row">
+      <Link href="/"><h1 className="hidden md:block text-2xl font-bold">Get Me A Chai</h1></Link>
 
-      <ul className="flex justify-center items-center gap-10 md:gap-4 text-lg md:text-md font-semibold ">
+      <ul className="flex justify-center items-center gap-5 md:gap-4  md:text-md font-semibold ">
         <Link href="/"><li>Home</li></Link>
         <Link href="/about"><li>About</li></Link>
-        <Link href="/contact"><li>Contact</li></Link>
+        <Link href="/Contact"><li>Contact</li></Link>
         {session && pathname !== "/dashboard" && (
           <Link href="/dashboard"><li>Dashboard</li></Link>
+        )}
+        {status === "unauthenticated" && (
+          <Link
+            href="/login"
+            className="md:hidden text-white bg-linear-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-linear-to-br 
+               focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 
+               font-medium px-4 py-2.5 text-center leading-5 rounded-xl my-2 md:my-1"
+          >
+            Log In
+          </Link>
         )}
       </ul>
 
@@ -44,7 +54,7 @@ const NavBar = () => {
                 via-blue-600 to-blue-700 hover:bg-linear-to-br 
                 focus:ring-4 focus:outline-none focus:ring-blue-300 
                 dark:focus:ring-blue-800 font-medium 
-                px-4 py-2.5 text-center leading-5 rounded-xl flex items-center"
+                px-4 py-2.5 text-center leading-5 rounded-xl flex items-center text-sm my-2 md:my-1"
             >
               {session.user.email}
               <span className="flex items-center ml-2">
@@ -93,7 +103,7 @@ const NavBar = () => {
               via-blue-600 to-blue-700 hover:bg-linear-to-br
               focus:ring-4 focus:outline-none focus:ring-blue-300
               dark:focus:ring-blue-800 font-medium 
-              px-4 py-2.5 text-center leading-5 rounded-xl"
+              px-4 py-2.5 text-center leading-5 rounded-xl text-sm my-2 md:my-1"
           >
             Log Out
           </button>
@@ -102,9 +112,9 @@ const NavBar = () => {
         {status === "unauthenticated" && (
           <Link
             href="/login"
-            className="text-white bg-linear-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-linear-to-br 
+            className="hidden md:block text-white bg-linear-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-linear-to-br 
                focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 
-               font-medium px-4 py-2.5 text-center leading-5 rounded-xl"
+               font-medium px-4 py-2.5 text-center leading-5 rounded-xl my-2 md:my-1"
           >
             Log In
           </Link>
