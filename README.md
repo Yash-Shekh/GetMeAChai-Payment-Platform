@@ -1,36 +1,153 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ☕ Get Me A Chai — Creator Donation Platform
 
-## Getting Started
+## Overview
 
-First, run the development server:
+**Get Me A Chai** is a full-stack creator support platform where users can financially support their favorite creators through secure online payments.
+The application implements OAuth authentication, session management, and payment processing while providing creators with a personalized dashboard to manage donations.
+
+This project focuses on real-world full-stack concepts such as authentication flow, backend validation, and frontend–backend synchronization.
+
+---
+
+## Features
+
+* GitHub OAuth authentication using NextAuth
+* Secure session-based authentication
+* Creator dashboard with dynamic routing
+* Donation system with payment integration
+* User profile management
+* Leaderboard and donation tracking
+* Responsive UI design
+* Persistent user sessions using cookies
+
+---
+
+## Tech Stack
+
+### Frontend
+
+* Next.js
+* React
+* Tailwind CSS
+
+### Backend
+
+* Next.js API Routes
+* Node.js
+* NextAuth Authentication
+
+### Database
+
+* MongoDB
+
+### Authentication & Payments
+
+* GitHub OAuth Provider
+* Session Tokens (NextAuth)
+* Razorpay Payment Integration
+
+---
+
+## Authentication Flow
+
+1. User clicks **Login with GitHub**
+2. Redirected to GitHub OAuth authorization page
+3. GitHub returns callback after successful login
+4. NextAuth creates a secure session token
+5. Session stored and verified using server-side secret
+6. Authenticated user gains access to dashboard and payment pages
+
+---
+
+## Architecture
+
+* Client requests handled via Next.js frontend
+* API routes manage authentication and payment logic
+* MongoDB stores users, sessions, and donation data
+* Server validates sessions before protected route access
+
+Frontend → API Routes → Database → Response → UI Update
+
+---
+
+## Screenshots
+
+(Add screenshots here)
+
+* Home Page
+![Homepage](public/S.S/home.jpeg)
+
+* Creator Dashboard
+![Dashboard](public/S.S/dashboard.jpeg)
+
+* Profile Page
+![Profile](public/S.S/profile.jpeg)
+
+* Donation Page
+![Donation](public/S.S/donation.jpeg)
+
+
+---
+
+## Live Demo
+
+🔗 Live Website: (https://get-me-a-chai-payment-platform.vercel.app/)
+
+---
+
+## Installation
 
 ```bash
+git clone https://github.com/your-username/get-me-a-chai.git
+cd get-me-a-chai
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env.local` file:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```
+GITHUB_ID=
+GITHUB_SECRET=
+NEXTAUTH_SECRET=
+MONGODB_URI=
+RAZORPAY_KEY_ID=
+RAZORPAY_SECRET=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Challenges & Fixes
 
-To learn more about Next.js, take a look at the following resources:
+* Fixed session duplication issue when updating username that broke linked donation data
+* Handled OAuth callback synchronization with database records
+* Solved CORS and authentication validation issues during deployment
+* Ensured secure session handling using HTTP-only cookies
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Key Learnings
 
-## Deploy on Vercel
+* Implementing OAuth authentication in production-style apps
+* Managing session synchronization between authentication and database
+* Understanding async request flow and API debugging
+* Secure payment verification workflow
+* Full-stack debugging across frontend and backend
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Future Improvements
+
+* Email notifications for donations
+* Creator analytics dashboard
+* Multi-provider authentication (Google, GitHub)
+* Improved payment history filtering
+
+---
+
+## Author
+
+**Yash Shekh**
+Full Stack Web Developer
+GitHub: (https://github.com/Yash-Shekh)
+Portfolio: (https://portfolio-five-roan-2czwexom59.vercel.app/)
