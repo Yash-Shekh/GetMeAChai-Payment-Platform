@@ -98,7 +98,7 @@ Frontend → API Routes → Database → Response → UI Update
 ## Installation
 
 ```bash
-git clone https://github.com/your-username/get-me-a-chai.git
+git clone https://github.com/Yash-Shekh/GetMeAChai-Payment-Platform.git
 cd get-me-a-chai
 npm install
 npm run dev
