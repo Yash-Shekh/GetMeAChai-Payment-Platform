@@ -87,7 +87,7 @@ const NavBar = () => {
                 <ul className="p-2 text-sm font-medium">
                   <li><Link href="/dashboard" className="block p-2 hover:bg-gray-600 rounded">Dashboard</Link></li>
                   <li><Link href={`/${session.user.username}`} className="block p-2 hover:bg-gray-600 rounded">Profile</Link></li>
-                  <li><Link href="/earnings" className="block p-2 hover:bg-gray-600 rounded">Earnings</Link></li>
+                  <li><Link href={`/${session.user.username}`} className="block p-2 hover:bg-gray-600 rounded">Earnings</Link></li>
                   <li><button onClick={() => { signOut() }} className="w-full text-left p-2 hover:bg-gray-600 rounded">Sign out</button></li>
                 </ul>
               </div>
